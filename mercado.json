@@ -1,11 +1,11 @@
 [
- {"id": "c1p1", "caso": 1, "titulo": "Un rumor", "coste": 10, "contenido": "Tiene muchas páginas y un solo testigo."},
- {"id": "c1p2", "caso": 1, "titulo": "Foto borrosa", "coste": 20, "contenido": "Cuenta lo que las cámaras no enseñaron."},
- {"id": "c1p3", "caso": 1, "titulo": "El sobre lacrado", "coste": 30, "contenido": "Su testigo viene del Distrito 12 y la cosecha no le trae buenos recuerdos."},
- {"id": "c2p1", "caso": 2, "titulo": "Un rumor", "coste": 10, "contenido": "Va con usted a todas partes, pero no es el móvil."},
- {"id": "c2p2", "caso": 2, "titulo": "Foto borrosa", "coste": 20, "contenido": "Se abre para pagar y se cierra para guardar."},
- {"id": "c2p3", "caso": 2, "titulo": "El sobre lacrado", "coste": 30, "contenido": "Dentro caben billetes, tarjetas y alguna foto."},
- {"id": "c3p1", "caso": 3, "titulo": "Un rumor", "coste": 10, "contenido": "Cabe en la palma de la mano."},
- {"id": "c3p2", "caso": 3, "titulo": "Foto borrosa", "coste": 20, "contenido": "Una reina diminuta lo echa de menos."},
- {"id": "c3p3", "caso": 3, "titulo": "El sobre lacrado", "coste": 30, "contenido": "Se lleva en un dedo y tiene un aire de torre y melena dorada."}
+ {"id": "c1p1", "caso": 1, "titulo": "Primer chivatazo", "coste": 10, "contenido": "Un testimonio, 1745 voces."},
+ {"id": "c1p2", "caso": 1, "titulo": "Segundo chivatazo", "coste": 20, "contenido": "Cuenta lo que las cámaras no enseñaron."},
+ {"id": "c1p3", "caso": 1, "titulo": "Tercer chivatazo", "coste": 30, "contenido": "Su testigo viene del Distrito 12 y la cosecha no le trae buenos recuerdos."},
+ {"id": "c2p1", "caso": 2, "titulo": "Primer chivatazo", "coste": 10, "contenido": "Va con usted a todas partes, pero no es el móvil."},
+ {"id": "c2p2", "caso": 2, "titulo": "Segundo chivatazo", "coste": 20, "contenido": "Se abre para pagar y se cierra para guardar."},
+ {"id": "c2p3", "caso": 2, "titulo": "Tercer chivatazo", "coste": 30, "contenido": "Dentro caben billetes, tarjetas y alguna foto."},
+ {"id": "c3p1", "caso": 3, "titulo": "Primer chivatazo", "coste": 10, "contenido": "Cabe en la palma de la mano."},
+ {"id": "c3p2", "caso": 3, "titulo": "Segundo chivatazo", "coste": 20, "contenido": "Una reina diminuta lo echa de menos."},
+ {"id": "c3p3", "caso": 3, "titulo": "Tercer chivatazo", "coste": 30, "contenido": "Se lleva en un dedo y tiene un aire de torre y melena dorada."}
 ]
