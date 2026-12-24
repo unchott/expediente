@@ -1,0 +1,152 @@
+const CLAVE = 'caso-progreso-v2';
+const $ = s => document.querySelector(s);
+let estado = { saldo: 0, completadas: [], compradas: [] };
+try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE)) }; } catch {}
+let misiones = [], pistas = [], casos = [], final = '';
+const prueba = new URLSearchParams(location.search).get('fecha');
+const hoy = () => {
+  if (prueba) return prueba;
+  const d = new Date();
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('-');
+};
+const pendientes = () => misiones.filter(m => !estado.completadas.includes(m.id));
+const casoActivo = () => Math.min(4, ...pendientes().map(m => m.caso));
+const cerrado = () => misiones.length > 0 && !pendientes().length;
+
+const guardar = () => {
+  try { localStorage.setItem(CLAVE, JSON.stringify(estado)); }
+  catch { $('#aviso').textContent = 'No se puede guardar el progreso. Salga del modo privado.'; }
+};
+const abierto = (d = new Date()) => d.getHours() >= 20 || d.getHours() < 6;
+const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+function el(tag, props = {}, ...hijos) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...hijos);
+  return n;
+}
+
+async function cargar(ruta) {
+  const r = await fetch(`${ruta}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error(ruta);
+  return r.json();
+}
+
+async function cargarDatos() {
+  try {
+    let f;
+    [misiones, pistas, casos, f] = await Promise.all(['misiones', 'mercado', 'casos', 'final'].map(n => cargar(`./${n}.json`)));
+    final = f.final;
+    $('#aviso').textContent = '';
+    pintar();
+  } catch {
+    $('#aviso').textContent = 'No se han podido cargar los archivos del caso. Revise la conexión y vuelva a abrir la app.';
+  }
+}
+
+function fichaMision(m) {
+  const li = el('li', { className: 'ficha' },
+    el('h3', { textContent: m.titulo }),
+    el('p', { textContent: m.descripcion }),
+    el('p', { textContent: `Recompensa: ${m.recompensa} Créditos` }));
+  if (estado.completadas.includes(m.id)) {
+    li.append(el('span', { className: 'sello', textContent: 'Resuelta' }));
+    return li;
+  }
+  const campo = el('input', { placeholder: 'Código secreto', autocomplete: 'off', autocapitalize: 'none' });
+  campo.setAttribute('aria-label', `Código de ${m.titulo}`);
+  const error = el('p', { className: 'error' });
+  const form = el('form', {}, ...(m.codigo ? [campo] : []),
+    el('button', { textContent: m.codigo ? 'Validar código' : 'Completar misión' }));
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (estado.completadas.includes(m.id)) return;
+    if (m.codigo && normalizar(campo.value) !== normalizar(m.codigo)) {
+      error.textContent = 'Ese código no encaja. Revise las pruebas.';
+      return;
+    }
+    const antes = casoActivo();
+    estado.completadas.push(m.id);
+    estado.saldo += Number(m.recompensa) || 0;
+    guardar(); pintar();
+    if (cerrado()) { decir(final); $('#informe').showModal(); }
+    else if (casoActivo() !== antes) { decir(casos.find(c => c.caso === casoActivo()).aviso); $('#informe').showModal(); }
+    else decir(`Buen trabajo, inspectora. ${m.recompensa} Créditos más.`);
+  };
+  li.append(form, error);
+  return li;
+}
+
+function fichaPista(p) {
+  const li = el('li', { className: 'ficha' }, el('h3', { textContent: p.titulo }));
+  if (estado.compradas.includes(p.id)) {
+    li.append(el('p', { textContent: p.contenido }));
+    return li;
+  }
+  const boton = el('button', { textContent: `Canjear por ${p.coste} Créditos` });
+  const error = el('p', { className: 'error' });
+  boton.onclick = () => {
+    if (!abierto()) return actualizarReloj();
+    const falta = p.coste - estado.saldo;
+    if (falta > 0) { error.textContent = `Le faltan ${falta} Créditos.`; return; }
+    estado.saldo -= p.coste;
+    estado.compradas.push(p.id);
+    guardar(); pintar();
+  };
+  li.append(boton, error);
+  return li;
+}
+
+function pintar() {
+  document.querySelectorAll('.js-saldo').forEach(n => n.textContent = estado.saldo);
+  const activo = casoActivo();
+  const visibles = misiones.filter(m => m.caso <= activo && m.fecha <= hoy())
+    .sort((x, y) => estado.completadas.includes(x.id) - estado.completadas.includes(y.id));
+  const lista = visibles.map(fichaMision);
+  if (misiones.length && !cerrado() && !visibles.some(m => !estado.completadas.includes(m.id)))
+    lista.unshift(el('li', { className: 'ficha', textContent: 'Todo al día, inspectora. Vuelva mañana: el ladrón no descansa.' }));
+  $('#misiones').replaceChildren(...lista);
+  $('#pistas').replaceChildren(...pistas.filter(p => p.caso <= Math.min(activo, 3)).map(fichaPista));
+  const textos = casos.filter(c => c.caso <= activo);
+  if (cerrado()) textos.push({ titulo: 'Caso cerrado', texto: final });
+  $('#casos').replaceChildren(...textos.reverse().map(c =>
+    el('li', { className: 'ficha' }, el('h3', { textContent: c.titulo }), el('p', { textContent: c.texto }))));
+}
+
+function decir(texto) { $('#bocadillo').textContent = texto; }
+
+function fraseDelMomento() {
+  const h = new Date().getHours();
+  let frases;
+  if (abierto()) frases = ['Akrii ya ha abierto el puesto. Vaya con cuidado, inspectora.', 'De noche las pistas salen solas, inspectora.'];
+  else if (h < 12) frases = ['Buenos días, inspectora. El café está frío y el caso, caliente.', '¿Preparada, inspectora? El ladrón madruga.'];
+  else frases = ['Siga las migas, inspectora.', 'Concentrada, inspectora. Alguien sabe algo.'];
+  decir(frases[Math.floor(Math.random() * frases.length)]);
+}
+
+let estabaAbierto = abierto();
+function actualizarReloj() {
+  const ahora = new Date(), ok = abierto(ahora), boton = $('#btnMercado');
+  boton.disabled = !ok;
+  if (ok) boton.textContent = 'Mercado Nocturno';
+  else {
+    const apertura = new Date(ahora);
+    apertura.setHours(20, 0, 0, 0);
+    const s = Math.ceil((apertura - ahora) / 1000);
+    const hms = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+    boton.textContent = `🔒 Abre en ${hms}`;
+    if ($('#mercado').open) $('#mercado').close();
+  }
+  if (ok !== estabaAbierto) { estabaAbierto = ok; fraseDelMomento(); }
+}
+
+$('#btnMercado').onclick = () => { if (abierto()) $('#mercado').showModal(); };
+$('#btnInforme').onclick = () => $('#informe').showModal();
+$('#cerrarInforme').onclick = () => $('#informe').close();
+$('#cerrar').onclick = () => $('#mercado').close();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { actualizarReloj(); fraseDelMomento(); cargarDatos(); }
+});
+
+pintar(); fraseDelMomento(); actualizarReloj(); cargarDatos();
+setInterval(actualizarReloj, 1000);

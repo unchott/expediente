@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Caso</title>
+<meta name="theme-color" content="#14100c">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El Caso">
+<link rel="apple-touch-icon" href="./img/icon-180.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Monoton&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="barra">
+  <p class="saldo"><b class="js-saldo">0</b> Créditos</p>
+  <button id="btnInforme" aria-label="Informe del caso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7"/></svg></button>
+  <button id="btnMercado" class="btn-mercado" disabled>Mercado Nocturno</button>
+</header>
+<main>
+  <section class="escena">
+    <img src="./img/banner-detective.svg" alt="El detective Hudson en su despacho">
+    <p id="bocadillo" class="bocadillo" aria-live="polite"></p>
+  </section>
+  <h1>Misiones del despacho</h1>
+  <p id="aviso" role="status"></p>
+  <ul id="misiones" class="lista"></ul>
+</main>
+
+<dialog id="mercado">
+  <header class="barra">
+    <p class="saldo"><b class="js-saldo">0</b> Créditos</p>
+    <button id="cerrar">Cerrar</button>
+  </header>
+  <img src="./img/banner-vendedora.svg" alt="Akrii en su puesto">
+  <h2>Mercado Nocturno</h2>
+  <p class="akrii">Así que la envía Hudson. Soy Akrii y puedo saberlo todo, inspectora… si me paga.</p>
+  <ul id="pistas" class="lista"></ul>
+</dialog>
+<dialog id="informe">
+  <header class="barra"><b>Informe</b><button id="cerrarInforme">Cerrar</button></header>
+  <ul id="casos" class="lista"></ul>
+</dialog>
+<script src="./app.js"></script>
+</body>
+</html>
