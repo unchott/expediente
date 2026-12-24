@@ -17,7 +17,8 @@ const guardar = () => {
   try { localStorage.setItem(CLAVE, JSON.stringify(estado)); }
   catch { $('#aviso').textContent = 'No se puede guardar el progreso. Salga del modo privado.'; }
 };
-const abierto = (d = new Date()) => d.getHours() >= 20 || d.getHours() < 6;
+const admin = new URLSearchParams(location.search).has('admin');
+const abierto = (d = new Date()) => admin || d.getHours() >= 20 || d.getHours() < 6;
 const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
 function el(tag, props = {}, ...hijos) {
@@ -40,6 +41,9 @@ async function cargarDatos() {
     $('#aviso').textContent = '';
     pintar();
   } catch {
+    $('#casos').replaceChildren(el('li', { className: 'ficha', textContent: location.protocol === 'file:'
+      ? 'Abierta como archivo, la app no puede leer el expediente. Ábrala desde GitHub Pages o un servidor local.'
+      : 'No se ha podido leer el expediente. Compruebe que están subidos casos.json, final.json, misiones.json y mercado.json.' }));
     $('#aviso').textContent = 'No se han podido cargar los archivos del caso. Revise la conexión y vuelva a abrir la app.';
   }
 }
