@@ -43,3 +43,9 @@ main>h1,#aviso,main>.lista{background:var(--tinta);margin-block:0;padding-block:
 #informe .barra{background:var(--tinta)}
 #informe .ficha{background:var(--papel);color:var(--tinta);border-color:var(--sepia);border-radius:0;box-shadow:5px 5px 0 #000}
 #informe .ficha h3{color:var(--sangre)}
+/* Botones y tarjetas del Mercado Nocturno */
+#mercado .ficha{padding:20px}
+#mercado .ficha h3{margin-bottom:16px;line-height:1.3}
+#mercado .ficha p:not(:empty){margin-top:12px}
+#mercado button{background:transparent;color:#fff;border:2px solid var(--rosa);border-radius:999px;box-shadow:0 0 10px var(--rosa),inset 0 0 10px #ff3fa480;text-shadow:0 0 6px var(--rosa);padding:11px 20px}
+#mercado button:active{background:var(--rosa);color:var(--noche);text-shadow:none}
