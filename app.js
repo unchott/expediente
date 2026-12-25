@@ -110,7 +110,9 @@ function pintar() {
   if (misiones.length && !cerrado() && !visibles.some(m => !estado.completadas.includes(m.id)))
     lista.unshift(el('li', { className: 'ficha', textContent: 'Todo al día, inspectora. Vuelva mañana: el ladrón no descansa.' }));
   $('#misiones').replaceChildren(...lista);
-  $('#pistas').replaceChildren(...pistas.filter(p => p.caso <= Math.min(activo, 3)).map(fichaPista));
+  const chivatazos = pistas.filter(p => p.caso <= Math.min(activo, 3)).map(fichaPista);
+  if (!chivatazos.length) chivatazos.push(el('li', { className: 'ficha', textContent: 'Del testimonio no vendo nada, inspectora. Vuelva más adelante.' }));
+  $('#pistas').replaceChildren(...chivatazos);
   const textos = casos.filter(c => c.caso <= activo);
   if (cerrado()) textos.push({ titulo: 'Caso cerrado', texto: final });
   $('#casos').replaceChildren(...textos.reverse().map(c =>
