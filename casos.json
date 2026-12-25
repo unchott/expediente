@@ -1,6 +1,26 @@
 [
- {"caso": 1, "titulo": "Caso 1: el testimonio y la cartera", "texto": "Inspectora Ansoleaga, soy el detective Hudson. He leído las notas de la cartera que el ladrón perdió al huir. Lo del testimonio era su plan, y ya hemos recuperado el libro. Sospecho que lo siguiente que busca es cierta corona, algo de unos hámsters. Pero quedan cabos por atar para saber quién es, así que empecemos por el principio: lea las notas y entienda el testimonio. En una menciona a una tal Akrii, que maneja los suburbios y se entera de todo. Vaya a verla: monta su Mercado Nocturno de ocho de la tarde a seis de la mañana, y allí nadie habla gratis.", "aviso": "Inspectora, tiene un expediente nuevo sobre la mesa."},
- {"caso": 2, "titulo": "Caso 2: las cartas desaparecidas", "texto": "Bien leído, inspectora. Aún no sabemos quién es, y antes de llegar a la corona tenemos otro robo. Han desaparecido unas cartas de coleccionista únicas en el mundo: quien las ha visto dice que en ellas salen caras que usted conoce muy bien. El ladrón solo ha dejado notas burlonas. Pregunte a Akrii.", "aviso": "Un robo, inspectora. Mire el informe."},
- {"caso": 3, "titulo": "Caso 3: la corona de la reina", "texto": "Lo que temíamos, inspectora: la corona. Hay una delegación de hámsters en mi despacho y están furiosos, porque la de su reina ha desaparecido. En la cartera hay notas sobre roedores, cereales y un imán muy fuerte. Parece culpable, pero léalas todas antes de acusarle.", "aviso": "Inspectora, unos hámsters exigen verla. Mire el informe."},
- {"caso": 4, "titulo": "Último aviso", "texto": "Inspectora, tenga cuidado. El ladrón ha descubierto que va usted tras él. Sabe dónde estudia y a qué hora enciende la lámpara. Está muy cerca.", "aviso": "Inspectora, lea el informe. Ahora."}
+    {
+        "caso": 1,
+        "titulo": "Caso 1: el testimonio y la cartera",
+        "texto": "Inspectora Ansoleaga, soy el detective Hudson. He leído las notas de la cartera que el ladrón perdió al huir. Lo del testimonio era su plan, y ya hemos recuperado el libro. Sospecho que lo siguiente que busca es cierta corona, algo de unos hámsters. Pero quedan cabos por atar para saber quién es, así que empecemos por el principio: lea las notas y entienda el testimonio. En una menciona a una tal Akrii, que maneja los suburbios y se entera de todo. Vaya a verla: monta su Mercado Nocturno de ocho de la tarde a seis de la mañana, y allí nadie habla gratis. Ahora que tenemos el libro, puede venderle chivatazos sobre el ladrón. Y si se atasca, sabe algo de cada misión.",
+        "aviso": "Inspectora, tiene un expediente nuevo sobre la mesa."
+    },
+    {
+        "caso": 2,
+        "titulo": "Caso 2: los coleccionables desaparecidos",
+        "texto": "Bien leído, inspectora. Aún no sabemos quién es, y antes de llegar a la corona tenemos otro robo. Han desaparecido unos coleccionables únicos en el mundo: quien las ha visto dice que en ellos salen caras que usted conoce muy bien. El ladrón solo ha dejado notas burlonas. La escena olía a cheetos y había una hoja de árbol babeada y mordida. Pregunte a Akrii.",
+        "aviso": "Un robo, inspectora. Mire el informe."
+    },
+    {
+        "caso": 3,
+        "titulo": "Caso 3: la corona de la reina",
+        "texto": "Lo que temíamos, inspectora: la corona. Hay una delegación de hámsters en mi despacho y están furiosos, porque la de su reina ha desaparecido. En la cartera del ladrón hay notas suyas sobre roedores, cereales y un imán muy fuerte que quería conseguir. Parece culpable, pero léalas todas antes de acusarle.",
+        "aviso": "Inspectora, unos hámsters exigen verla. Mire el informe."
+    },
+    {
+        "caso": 4,
+        "titulo": "Último aviso",
+        "texto": "Inspectora, tenga cuidado. El ladrón ha descubierto que va usted tras él. Sabe dónde estudia y a qué hora enciende la lámpara. Está muy cerca.",
+        "aviso": "Inspectora, lea el informe. Ahora."
+    }
 ]

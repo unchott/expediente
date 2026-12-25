@@ -55,19 +55,27 @@ function fichaMision(m) {
     el('p', { textContent: `Recompensa: ${m.recompensa} Créditos` }));
   if (estado.completadas.includes(m.id)) {
     li.append(el('span', { className: 'sello', textContent: 'Resuelta' }));
+    const r = estado.respuestas?.[m.id];
+    if (m.reaccion && r) li.append(el('p', { textContent: m.reaccion.replace('{r}', () => r) }));
     return li;
   }
-  const campo = el('input', { placeholder: 'Código secreto', autocomplete: 'off', autocapitalize: 'none' });
+  const campo = el('input', { placeholder: m.libre ? 'Su respuesta' : 'Código secreto', autocomplete: 'off', autocapitalize: 'none' });
   campo.setAttribute('aria-label', `Código de ${m.titulo}`);
   const error = el('p', { className: 'error' });
-  const form = el('form', {}, ...(m.codigo ? [campo] : []),
-    el('button', { textContent: m.codigo ? 'Validar código' : 'Completar misión' }));
+  const form = el('form', {}, ...(m.opciones
+    ? m.opciones.map(o => el('button', { textContent: o, value: o }))
+    : [...(m.codigo || m.libre ? [campo] : []), el('button', { textContent: m.codigo ? 'Validar código' : m.libre ? 'Declarar' : 'Completar misión' })]));
   form.onsubmit = e => {
     e.preventDefault();
     if (estado.completadas.includes(m.id)) return;
-    if (m.codigo && normalizar(campo.value) !== normalizar(m.codigo)) {
-      error.textContent = 'Ese código no encaja. Revise las pruebas.';
+    const respuesta = m.opciones ? e.submitter.value : campo.value;
+    if (m.codigo && normalizar(respuesta) !== normalizar(m.codigo)) {
+      error.textContent = 'Eso no encaja. Revise las pruebas.';
       return;
+    }
+    if (m.libre) {
+      if (!campo.value.trim()) { error.textContent = 'Escriba algo, inspectora.'; return; }
+      estado.respuestas = { ...estado.respuestas, [m.id]: campo.value.trim() };
     }
     const antes = casoActivo();
     estado.completadas.push(m.id);
@@ -110,7 +118,11 @@ function pintar() {
   if (misiones.length && !cerrado() && !visibles.some(m => !estado.completadas.includes(m.id)))
     lista.unshift(el('li', { className: 'ficha', textContent: 'Todo al día, inspectora. Vuelva mañana: el ladrón no descansa.' }));
   $('#misiones').replaceChildren(...lista);
-  const chivatazos = pistas.filter(p => p.caso <= Math.min(activo, 3)).map(fichaPista);
+  const delDia = visibles.filter(m => m.chivatazo && !estado.completadas.includes(m.id))
+    .map(m => ({ id: `t-${m.id}`, titulo: `Sobre «${m.titulo}»`, coste: 5, contenido: m.chivatazo }));
+  const alDia = delDia.every(d => estado.compradas.includes(d.id));
+  const chivatazos = [...delDia, ...pistas.filter(p => p.caso <= Math.min(activo, 3)
+    && (!p.extra || alDia || estado.compradas.includes(p.id)))].map(fichaPista);
   if (!chivatazos.length) chivatazos.push(el('li', { className: 'ficha', textContent: 'Del testimonio no vendo nada, inspectora. Vuelva más adelante.' }));
   $('#pistas').replaceChildren(...chivatazos);
   const textos = casos.filter(c => c.caso <= activo);
