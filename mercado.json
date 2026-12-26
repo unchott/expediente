@@ -4,70 +4,49 @@
         "caso": 1,
         "titulo": "Primer chivatazo sobre el ladrón",
         "coste": 10,
-        "contenido": "El ladrón siempre trabaja con Harry Styles sonando."
+        "contenido": "Dicen que siempre trabaja con cierta canción de Harry Styles. Muy cursi para ser un criminal."
     },
     {
         "id": "c1t2",
         "caso": 1,
         "titulo": "Segundo chivatazo sobre el ladrón",
         "coste": 20,
-        "contenido": "Deja un rastro naranja: le pierden los cheetos."
-    },
-    {
-        "id": "c2p1",
-        "caso": 2,
-        "titulo": "Primer chivatazo",
-        "coste": 20,
-        "contenido": "Son pequeñas, pero en ellas caben dos personas."
-    },
-    {
-        "id": "c2p2",
-        "caso": 2,
-        "titulo": "Segundo chivatazo",
-        "coste": 30,
-        "contenido": "Se coleccionan, pero estas no salen en ningún sobre."
-    },
-    {
-        "id": "c2p3",
-        "caso": 2,
-        "titulo": "Tercer chivatazo",
-        "coste": 50,
-        "contenido": "Tienen puntos de salud, ataques y caras que le suenan mucho."
+        "contenido": "No va solo, a su cómplice peludo le huelen las patas a cheetos."
     },
     {
         "id": "c3p1",
         "caso": 3,
-        "titulo": "Primer chivatazo",
+        "titulo": "¿Corona? Más bien coronita",
         "coste": 20,
-        "contenido": "Cabe en la palma de la mano."
+        "contenido": "Siendo tan pequeña la corona, debe de ser muy valiosa como para robarla."
     },
     {
         "id": "c3p2",
         "caso": 3,
-        "titulo": "Segundo chivatazo",
+        "titulo": "Reina de segunda mano",
         "coste": 30,
-        "contenido": "Una reina diminuta lo echa de menos."
+        "contenido": "¿Para qué querría un camaleón esa corona? ¿Y si solo la está recuperando?"
     },
     {
         "id": "c3p3",
         "caso": 3,
-        "titulo": "Tercer chivatazo",
+        "titulo": "Pocas luces, o poca física, o poca infancia…",
         "coste": 50,
-        "contenido": "Se lleva en un dedo y tiene un aire de torre y melena dorada."
+        "contenido": "¿Un imán? Se ve que no sabe de princesas si pretende robar la corona con eso."
     },
     {
         "id": "g1",
         "caso": 1,
         "extra": true,
-        "titulo": "Sobre sus horarios",
+        "titulo": "Vive de guardia",
         "coste": 5,
-        "contenido": "Ese ladrón vive de noche. Si le ve de día, es que se ha perdido."
+        "contenido": "Ese ladrón vive de noche. ¿Tanto empeño pone en robar? ¿Para qué necesita ese dinero? ¿O lo hará por otro motivo?"
     },
     {
         "id": "g2",
         "caso": 1,
         "extra": true,
-        "titulo": "Sobre su memoria",
+        "titulo": "Dory",
         "coste": 5,
         "contenido": "Apunta todo porque a las doce horas ya no se acuerda ni de dónde dejó la cartera."
     },
@@ -75,25 +54,25 @@
         "id": "g3",
         "caso": 1,
         "extra": true,
-        "titulo": "Sobre sus miedos",
+        "titulo": "Traumas extraños",
         "coste": 5,
-        "contenido": "Sale corriendo si oye una sartén. No pregunte, inspectora."
+        "contenido": "Al parecer no tiene buenas experiencias con sartenes. Igual fracasó como chef antes de robar."
     },
     {
         "id": "g4",
         "caso": 1,
         "extra": true,
-        "titulo": "Sobre su basura",
+        "titulo": "¿Escalada?",
         "coste": 5,
-        "contenido": "Junto a su escondite hay bolsas de cheetos vacías. Muchas."
+        "contenido": "Es bueno escalando, incluso sin cuerda al parecer, porque no la menciona en sus notas. Pero ¿cómo?"
     },
     {
         "id": "g5",
         "caso": 1,
         "extra": true,
-        "titulo": "Sobre su música",
+        "titulo": "¿Por amor?",
         "coste": 5,
-        "contenido": "Si oye a Harry Styles en un callejón a oscuras, no está sola."
+        "contenido": "¿Y si todo esto es por amor? ¿Estará recaudando dinero para un anillo de boda o algo?"
     },
     {
         "id": "g6",
@@ -101,6 +80,6 @@
         "extra": true,
         "titulo": "Sobre mí",
         "coste": 5,
-        "contenido": "¿Vampira, me ha llamado? Cobro en Créditos, no en sangre. De momento."
+        "contenido": "¿Vampira, me ha llamado? Mi pelo es natural; seguro que él se está quedando calvo, envidioso."
     }
 ]
