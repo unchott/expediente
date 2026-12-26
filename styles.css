@@ -49,3 +49,21 @@ main>h1,#aviso,main>.lista{background:var(--tinta);margin-block:0;padding-block:
 #mercado .ficha p:not(:empty){margin-top:12px}
 #mercado button{background:transparent;color:#fff;border:2px solid var(--rosa);border-radius:999px;box-shadow:0 0 10px var(--rosa),inset 0 0 10px #ff3fa480;text-shadow:0 0 6px var(--rosa);padding:11px 20px}
 #mercado button:active{background:var(--rosa);color:var(--noche);text-shadow:none}
+/* Caja fuerte y móvil intervenido */
+.ficha form.caja{justify-content:center;background:#2b2b2e;padding:14px;border-radius:12px}
+.caja label{display:grid;justify-items:center;color:#ddd;font-size:14px}
+.caja select{font:24px Rye,Georgia,serif;width:62px;padding:8px;text-align:center}
+.caja button{width:100%}
+.ficha form.movil{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;background:#0b0b10;padding:18px;border-radius:28px}
+.movil output{grid-column:1/-1;text-align:center;color:#fff;font-size:24px;letter-spacing:8px}
+.movil button{height:64px;border-radius:50%;background:#24242e;color:#fff;border-color:#444;box-shadow:none;padding:0}
+.movil button:last-child{grid-column:2;grid-row:5}
+.movil button:nth-last-child(2){grid-column:1}
+.sms{background:#dfe9dc;border-radius:14px 14px 14px 2px;padding:8px 12px}
+/* Cortafuegos */
+.ficha form.hack{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#0d0d12;color:#fcee0a;border:2px solid #fcee0a;border-radius:4px;padding:12px;font-family:Courier,monospace}
+.hack p,.hack output,.hack .reset{grid-column:1/-1;margin:0;text-align:center}
+.hack button{background:#1a1a12;color:#36f1e0;border:1px solid #36f1e055;border-radius:2px;box-shadow:none;padding:10px 0;font-family:Courier,monospace;font-weight:700}
+.hack button:not(:disabled){border-color:#36f1e0;background:#0f2a2a}
+.hack button:disabled{opacity:.4}
+.hack .reset{color:#fcee0a;border-color:#fcee0a}

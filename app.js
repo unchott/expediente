@@ -58,6 +58,32 @@ async function cargarDatos() {
   }
 }
 
+const hackeados = new Set();
+function cortafuegos(caja, alEntrar) {
+  const matriz = ['E9 1C 55 BD 5A', '55 5A BD 1C E9', 'BD E9 1C 55 55', '5A BD E9 5A 55', '1C 55 5A E9 BD'].map(f => f.split(' '));
+  const meta = '1C BD 55 E9', huecos = 6;
+  let buffer, usadas, fila, col;
+  const estadoHack = el('output'), ayuda = el('p');
+  const celdas = matriz.flatMap((f, i) => f.map((v, j) => el('button', { type: 'button', textContent: v, onclick: () => {
+    buffer.push(v);
+    usadas.add(i * 5 + j);
+    if (buffer.join(' ').includes(meta)) return alEntrar();
+    if (fila !== null) { col = j; fila = null; } else { fila = i; col = null; }
+    if (buffer.length === huecos) reiniciar('ACCESO DENEGADO. Reiniciando…');
+    else pintarMatriz();
+  } })));
+  function pintarMatriz(aviso) {
+    celdas.forEach((b, n) => b.disabled = usadas.has(n) || (fila !== null ? Math.floor(n / 5) !== fila : n % 5 !== col));
+    estadoHack.textContent = `BUFFER: ${[...buffer, ...Array(huecos - buffer.length).fill('__')].join(' ')}`;
+    ayuda.textContent = aviso || (fila !== null ? 'Elija en la fila iluminada.' : 'Elija en la columna iluminada.');
+  }
+  function reiniciar(aviso) { buffer = []; usadas = new Set(); fila = 0; col = null; pintarMatriz(aviso); }
+  caja.className = 'hack';
+  caja.replaceChildren(el('p', { textContent: `SECUENCIA: ${meta}` }), estadoHack, ...celdas, ayuda,
+    el('button', { type: 'button', className: 'reset', textContent: 'Reiniciar', onclick: () => reiniciar() }));
+  reiniciar();
+}
+
 function fichaMision(m) {
   const li = el('li', { className: 'ficha' },
     el('h3', { textContent: m.titulo }),
@@ -65,6 +91,7 @@ function fichaMision(m) {
     el('p', { textContent: `Recompensa: ${m.recompensa} Créditos` }));
   if (estado.completadas.includes(m.id)) {
     li.append(el('span', { className: 'sello', textContent: 'Resuelta' }));
+    if (m.mensajes) li.append(...m.mensajes.map(t => el('p', { className: 'sms', textContent: t })));
     const r = estado.respuestas?.[m.id];
     if (m.reaccion && r) li.append(el('p', { textContent: m.reaccion.replace('{r}', () => r) }));
     return li;
@@ -95,6 +122,33 @@ function fichaMision(m) {
     else if (casoActivo() !== antes) { decir(casos.find(c => c.caso === casoActivo()).aviso); $('#informe').showModal(); }
     else decir(`Buen trabajo, inspectora. ${m.recompensa} Créditos más.`);
   };
+  if (m.tipo === 'caja') {
+    const ruedas = ['1', '2', '5', '10'].map(c => {
+      const s = el('select', {}, ...Array.from({ length: 10 }, (_, n) => el('option', { textContent: n })));
+      s.setAttribute('aria-label', `Monedas de ${c} céntimos`);
+      return el('label', {}, s, `${c} cts`);
+    });
+    form.className = 'caja';
+    form.replaceChildren(...ruedas, el('button', { textContent: 'Abrir la caja' }));
+    form.addEventListener('change', () => campo.value = ruedas.map(r => r.firstChild.value).join(''));
+  }
+  if (m.tipo === 'movil') {
+    const visor = el('output', { textContent: '○○○○' });
+    let pin = '';
+    const teclas = [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(t => el('button', { type: 'button', textContent: t, onclick: () => {
+      pin = t === '⌫' ? pin.slice(0, -1) : pin + t;
+      error.textContent = '';
+      visor.textContent = '●'.repeat(pin.length) + '○'.repeat(4 - pin.length);
+      if (pin.length === 4) { campo.value = pin; pin = ''; visor.textContent = '○○○○'; form.onsubmit(new Event('submit')); }
+    } }));
+    form.className = 'movil';
+    form.replaceChildren(visor, ...teclas);
+    if (m.hack && !hackeados.has(m.id)) cortafuegos(form, () => {
+      hackeados.add(m.id);
+      form.className = 'movil';
+      form.replaceChildren(visor, ...teclas);
+    });
+  }
   li.append(form, error);
   return li;
 }

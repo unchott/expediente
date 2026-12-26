@@ -5,7 +5,7 @@
         "fecha": "2026-12-26",
         "titulo": "La cartera del ladrón",
         "descripcion": "El ladrón ha perdido su cartera. Revise sus notas y firme el expediente.",
-        "recompensa": 10
+        "recompensa": 15
     },
     {
         "id": "m2",
@@ -13,7 +13,7 @@
         "fecha": "2026-12-26",
         "titulo": "Un ladrón olvidadizo",
         "descripcion": "¿Por qué tantas notas? Busque cada cuántas horas toma sus pastillas.",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "12",
         "chivatazo": "¿En serio? Lo pone en la nota que grita IMPORTANTE. Más fácil no te lo puede dejar."
     },
@@ -23,7 +23,7 @@
         "fecha": "2026-12-26",
         "titulo": "Billete de ida",
         "descripcion": "En la cartera hay una tarjeta de transporte. ¿De qué ciudad es?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "madrid",
         "chivatazo": "Mira bien la tarjetita, cielo. Pista: chulapos y bocatas de calamares."
     },
@@ -33,7 +33,7 @@
         "fecha": "2026-12-27",
         "titulo": "El botín",
         "descripcion": "El ladrón tiene un apodo para quien le hará millonario. ¿Cuál?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "ricitos de oro",
         "chivatazo": "Piensa en una niña rubia, tres osos y muy poco respeto por la propiedad ajena."
     },
@@ -43,7 +43,7 @@
         "fecha": "2026-12-27",
         "titulo": "Pieza única",
         "descripcion": "Según sus notas, ¿cuántos ejemplares hay del testimonio?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "1",
         "chivatazo": "Si hubiera copias, ¿crees que alguien se molestaría en robarlo? Léete sus notas."
     },
@@ -53,7 +53,7 @@
         "fecha": "2026-12-27",
         "titulo": "El dibujo",
         "descripcion": "Entre las notas hay una extraña estructura. ¿Dónde la ha visto antes?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "En el testimonio",
             "En un castillo de cuento",
@@ -66,7 +66,7 @@
         "fecha": "2026-12-28",
         "titulo": "El testigo",
         "descripcion": "Abra el testimonio recuperado. ¿Cómo se llama quien lo cuenta? (solo el nombre)",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "haymitch",
         "chivatazo": "Ábrelo por el principio y espera a que alguien le llame por su nombre. No tarda."
     },
@@ -76,7 +76,7 @@
         "fecha": "2026-12-28",
         "titulo": "Las cifras",
         "descripcion": "Este año la cosecha es especial. ¿Cuántos tributos van a la arena en total?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "48",
         "chivatazo": "Este año hay oferta de dos por uno en cada distrito. Echa cuentas."
     },
@@ -86,7 +86,7 @@
         "fecha": "2026-12-28",
         "titulo": "La que todo lo sabe",
         "descripcion": "El ladrón teme a alguien del mercado. ¿Cómo se llama esa «vampira»?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "akrii",
         "chivatazo": "La tienes delante, guapa. Pelirroja, con estilo y cobrando."
     },
@@ -96,7 +96,7 @@
         "fecha": "2026-12-28",
         "titulo": "Tarjeta extranjera",
         "descripcion": "El ladrón estuvo en esa ciudad y no fue solo. ¿Cuántos días duró el viaje? (en número)",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "3",
         "chivatazo": "Déjame la tarjeta y te digo qué uso tiene… Madrid, del 20 al 22 de octubre. Cuenta con los deditos."
     },
@@ -104,11 +104,12 @@
         "id": "m11",
         "caso": 1,
         "fecha": "2026-12-29",
-        "titulo": "La persona clave",
-        "descripcion": "Hay alguien a quien el testigo quiere por encima de todo. Escriba su primer nombre.",
-        "recompensa": 10,
-        "codigo": "lenore",
-        "chivatazo": "Tiene nombre de poema con cuervo y va seguido de una palomita. Quiero solo lo primero."
+        "titulo": "La caja fuerte del ladrón",
+        "descripcion": "Cuatro ruedas, una por tipo de moneda. Lo que hay en la cartera le dirá la combinación.",
+        "recompensa": 15,
+        "tipo": "caja",
+        "codigo": "0201",
+        "chivatazo": "Con lo que roba debería tener más dinero. ¿Y si es una contraseña?"
     },
     {
         "id": "m12",
@@ -116,7 +117,7 @@
         "fecha": "2026-12-29",
         "titulo": "Manía delatora",
         "descripcion": "¿Qué color no soporta el ladrón?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "verde",
         "chivatazo": "Hay una notita que desentona con las demás. Él también lo odia."
     },
@@ -126,7 +127,7 @@
         "fecha": "2026-12-29",
         "titulo": "Quien siempre tiene razón",
         "descripcion": "¿Quién le diría al ladrón que eso no es verde?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Akrii",
             "El detective Hudson",
@@ -139,11 +140,19 @@
         "id": "m14",
         "caso": 1,
         "fecha": "2026-12-30",
-        "titulo": "Archivo histórico",
-        "descripcion": "Busque en internet: ¿cada cuántos años se celebra un Vasallaje en el mundo del testigo?",
-        "recompensa": 10,
-        "codigo": "25",
-        "chivatazo": "Cada cuarto de siglo montan la fiesta a lo grande. Menuda fiesta."
+        "titulo": "El móvil intervenido",
+        "descripcion": "Primero rompa el cortafuegos: cargue la secuencia en el orden exacto. Después, el PIN es el día y el mes de cierta cena que dejó rastro en la cartera.",
+        "recompensa": 15,
+        "tipo": "movil",
+        "codigo": "2111",
+        "chivatazo": "Rebusca el ticket del ramen. Primero el día, luego el mes. Sin postre.",
+        "mensajes": [
+            "Akrii: me debes Créditos por no contar lo tuyo.",
+            "Cómplice peluda: guau. (Traducción: quiero más cheetos.)",
+            "Nota para mí: el ramen estaba de muerte. Volver.",
+            "Nota para mí: el día 4 no se me puede olvidar. Tomar la pastilla."
+        ],
+        "hack": true
     },
     {
         "id": "m15",
@@ -151,7 +160,7 @@
         "fecha": "2026-12-30",
         "titulo": "Su conclusión",
         "descripcion": "¿Por qué alguien querría borrar este testimonio?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Porque cuenta la verdad",
             "Porque puede encender una rebelión",
@@ -164,7 +173,7 @@
         "fecha": "2026-12-30",
         "titulo": "Hábitos nocturnos",
         "descripcion": "¿Para qué querría el ladrón vitamina D?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Para saltar más alto",
             "Duerme de día y sale de noche",
@@ -175,61 +184,59 @@
     },
     {
         "id": "m17",
-        "caso": 2,
+        "caso": 3,
         "fecha": "2026-12-31",
-        "titulo": "Mensaje interceptado",
-        "descripcion": "El ladrón transmite de madrugada. Descifre qué hay en los coleccionables robados: ..-. / --- / - / --- / ...",
-        "recompensa": 10,
-        "codigo": "fotos",
-        "chivatazo": "Rayitas y puntitos. Busca el morse, que yo no soy tu profe."
+        "titulo": "Un olor sospechoso",
+        "descripcion": "La escena olía a cheetos, pero no había ni una sola bolsa. ¿Quién dejó ese olor?",
+        "recompensa": 15,
+        "opciones": [
+            "Un ladrón con poca higiene",
+            "Una cómplice peluda de cuatro patas",
+            "Akrii, merendando"
+        ],
+        "codigo": "Una cómplice peluda de cuatro patas",
+        "chivatazo": "No busques bolsas, busca patitas. Y si te atreves, huélelas."
     },
     {
         "id": "m18",
-        "caso": 2,
+        "caso": 3,
         "fecha": "2026-12-31",
-        "titulo": "El móvil del crimen",
-        "descripcion": "¿Por qué querría alguien unos coleccionables con esas fotos?",
-        "recompensa": 10,
+        "titulo": "La hoja babeada",
+        "descripcion": "En la escena había una hoja de árbol babeada y mordida. ¿Quién deja algo así?",
+        "recompensa": 15,
         "opciones": [
-            "Para venderlos en el mercado",
-            "Porque salen personas que le importan",
-            "Para alimentar a los hámsters"
-        ],
-        "codigo": "Porque salen personas que le importan",
-        "chivatazo": "¿Tú guardarías caras de gente que te da igual? Pues eso."
+            "Un ladrón con mucha hambre",
+            "Un hámster cómplice",
+            "Alguien que usted conoce muy bien"
+        ]
     },
     {
         "id": "m19",
-        "caso": 2,
-        "fecha": "2026-12-31",
-        "titulo": "Dedos delatores",
-        "descripcion": "La escena olía a cheetos. ¿De qué color tendrá los dedos el culpable?",
-        "recompensa": 10,
-        "opciones": [
-            "Verdes",
-            "Naranjas",
-            "Azules"
-        ],
-        "codigo": "Naranjas",
-        "chivatazo": "¿Nunca has comido cheetos? Mírate los dedos después."
+        "caso": 3,
+        "fecha": "2027-01-01",
+        "titulo": "El cebo",
+        "descripcion": "¿Con qué cereales pensaba el ladrón ganarse a los roedores?",
+        "recompensa": 15,
+        "codigo": "chocapic",
+        "chivatazo": "Cotillea su despensa: desayuna como un crío."
     },
     {
         "id": "m20",
-        "caso": 2,
+        "caso": 3,
         "fecha": "2027-01-01",
-        "titulo": "El escondite",
-        "descripcion": "Una nota dice dónde guarda los coleccionables, con cada letra avanzada tres puestos: DOEXP",
-        "recompensa": 10,
-        "codigo": "album",
-        "chivatazo": "Tres pasitos atrás en el abecedario. Como cuando ves a tu ex."
+        "titulo": "La herramienta",
+        "descripcion": "Además de comida, ¿qué necesitaba, y bien fuerte?",
+        "recompensa": 15,
+        "codigo": "iman",
+        "chivatazo": "Se pega a la nevera. Más pistas y te hago yo la misión."
     },
     {
         "id": "m21",
-        "caso": 2,
+        "caso": 3,
         "fecha": "2027-01-01",
         "titulo": "Perfil del sospechoso",
         "descripcion": "Repase las notas. ¿Qué rasgo NO encaja con el ladrón?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Tiene mala memoria",
             "Le encanta el verde",
@@ -240,44 +247,11 @@
     },
     {
         "id": "m22",
-        "caso": 2,
-        "fecha": "2027-01-01",
-        "titulo": "La hoja babeada",
-        "descripcion": "En la escena había una hoja de árbol babeada y mordida. ¿Quién deja algo así?",
-        "recompensa": 10,
-        "opciones": [
-            "Un ladrón con mucha hambre",
-            "Un hámster cómplice",
-            "Alguien que usted conoce muy bien"
-        ]
-    },
-    {
-        "id": "m23",
-        "caso": 3,
-        "fecha": "2027-01-02",
-        "titulo": "El cebo",
-        "descripcion": "¿Con qué cereales pensaba el ladrón ganarse a los roedores?",
-        "recompensa": 10,
-        "codigo": "chocapic",
-        "chivatazo": "Cotillea su despensa: desayuna como un crío."
-    },
-    {
-        "id": "m24",
-        "caso": 3,
-        "fecha": "2027-01-02",
-        "titulo": "La herramienta",
-        "descripcion": "Además de comida, ¿qué necesitaba, y bien fuerte?",
-        "recompensa": 10,
-        "codigo": "iman",
-        "chivatazo": "Se pega a la nevera. Más pistas y te hago yo la misión."
-    },
-    {
-        "id": "m25",
         "caso": 3,
         "fecha": "2027-01-02",
         "titulo": "La declaración de la reina",
         "descripcion": "«Vi unos ojos y una lengua en la pared, y mi corona desapareció». ¿De quién eran?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Del ladrón",
             "De un camaleón",
@@ -287,27 +261,12 @@
         "chivatazo": "Hay un bicho que hace «me ves, no me ves» en las paredes."
     },
     {
-        "id": "m26",
+        "id": "m23",
         "caso": 3,
-        "fecha": "2027-01-03",
-        "titulo": "La coartada",
-        "descripcion": "Entonces, ¿para qué quería el ladrón el imán y los cereales?",
-        "recompensa": 10,
-        "opciones": [
-            "Para desayunar",
-            "Para robarla, pero se le adelantaron",
-            "Para arreglar la nevera"
-        ],
-        "codigo": "Para robarla, pero se le adelantaron",
-        "chivatazo": "Lee la nota del berrinche: alguien le ha madrugado."
-    },
-    {
-        "id": "m27",
-        "caso": 3,
-        "fecha": "2027-01-03",
+        "fecha": "2027-01-02",
         "titulo": "Informe forense",
         "descripcion": "Investigue en internet: ¿hasta dónde puede llegar la lengua de un camaleón?",
-        "recompensa": 10,
+        "recompensa": 15,
         "opciones": [
             "Apenas fuera de la boca",
             "Más lejos que el largo de su cuerpo",
@@ -317,32 +276,47 @@
         "chivatazo": "Con esa lengua caza moscas sin levantarse del sofá. Qué envidia."
     },
     {
-        "id": "m28",
+        "id": "m24",
+        "caso": 3,
+        "fecha": "2027-01-03",
+        "titulo": "La coartada",
+        "descripcion": "Entonces, ¿para qué quería el ladrón el imán y los cereales?",
+        "recompensa": 15,
+        "opciones": [
+            "Para desayunar",
+            "Para robarla, pero se le adelantaron",
+            "Para arreglar la nevera"
+        ],
+        "codigo": "Para robarla, pero se le adelantaron",
+        "chivatazo": "Lee la nota del berrinche: alguien le ha madrugado."
+    },
+    {
+        "id": "m25",
         "caso": 3,
         "fecha": "2027-01-03",
         "titulo": "Armas a evitar",
         "descripcion": "¿Qué ha añadido el ladrón a su lista de armas que debe evitar?",
-        "recompensa": 10,
+        "recompensa": 15,
         "codigo": "sarten",
         "chivatazo": "Sirve para hacer tortitas y, por lo visto, para dar lecciones."
     },
     {
-        "id": "m29",
+        "id": "m26",
         "caso": 4,
         "fecha": "2027-01-04",
         "titulo": "Está usted implicada",
         "descripcion": "Saben que está metida en el caso. Para borrar su rastro: ¿cuál es la última web en la que ha entrado?",
-        "recompensa": 10,
+        "recompensa": 15,
         "libre": true,
         "reaccion": "¿«{r}»? El ladrón ya lo sabía. Cambie de rutina, inspectora."
     },
     {
-        "id": "m30",
+        "id": "m27",
         "caso": 4,
         "fecha": "2027-01-04",
         "titulo": "La están vigilando",
         "descripcion": "¿Cuál es la aplicación que más usa?",
-        "recompensa": 10,
+        "recompensa": 15,
         "libre": true,
         "reaccion": "Justo lo que me temía: vigilan «{r}». No se fíe de nadie, inspectora."
     }
