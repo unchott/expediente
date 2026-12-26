@@ -17,6 +17,16 @@ const guardar = () => {
   try { localStorage.setItem(CLAVE, JSON.stringify(estado)); }
   catch { $('#aviso').textContent = 'No se puede guardar el progreso. Salga del modo privado.'; }
 };
+// Traslada el progreso guardado a los id nuevos (solo una vez)
+if (!estado.idsSeguidos) {
+  const nuevos = {"m29": "m3", "m3": "m4", "m4": "m5", "m23": "m6", "m5": "m7", "m6": "m8", "m24": "m9", "m30": "m10", "m7": "m11", "m8": "m12", "m25": "m13", "m9": "m14", "m10": "m15", "m26": "m16", "m11": "m17", "m12": "m18", "m27": "m19", "m13": "m20", "m14": "m21", "m28": "m22", "m15": "m23", "m16": "m24", "m17": "m25", "m18": "m26", "m19": "m27", "m20": "m28", "m21": "m29", "m22": "m30"};
+  const r = id => nuevos[id] || id;
+  estado.completadas = estado.completadas.map(r);
+  estado.compradas = estado.compradas.map(c => c.startsWith('t-') ? 't-' + r(c.slice(2)) : c);
+  estado.respuestas = Object.fromEntries(Object.entries(estado.respuestas || {}).map(([k, v]) => [r(k), v]));
+  estado.idsSeguidos = true;
+  guardar();
+}
 const admin = new URLSearchParams(location.search).has('admin');
 const abierto = (d = new Date()) => admin || d.getHours() >= 20 || d.getHours() < 6;
 const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
@@ -100,7 +110,7 @@ function fichaPista(p) {
   boton.onclick = () => {
     if (!abierto()) return actualizarReloj();
     const falta = p.coste - estado.saldo;
-    if (falta > 0) { error.textContent = `Le faltan ${falta} Créditos.`; return; }
+    if (falta > 0) { error.textContent = `Te faltan ${falta} Créditos.`; return; }
     estado.saldo -= p.coste;
     estado.compradas.push(p.id);
     guardar(); pintar();
@@ -123,7 +133,7 @@ function pintar() {
   const alDia = delDia.every(d => estado.compradas.includes(d.id));
   const chivatazos = [...delDia, ...pistas.filter(p => p.caso <= Math.min(activo, 3)
     && (!p.extra || alDia || estado.compradas.includes(p.id)))].map(fichaPista);
-  if (!chivatazos.length) chivatazos.push(el('li', { className: 'ficha', textContent: 'Del testimonio no vendo nada, inspectora. Vuelva más adelante.' }));
+  if (!chivatazos.length) chivatazos.push(el('li', { className: 'ficha', textContent: 'Ahora mismo no tengo nada para ti, inspectora. Vuelve luego.' }));
   $('#pistas').replaceChildren(...chivatazos);
   const textos = casos.filter(c => c.caso <= activo);
   if (cerrado()) textos.push({ titulo: 'Caso cerrado', texto: final });
