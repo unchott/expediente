@@ -182,9 +182,9 @@ function pintar() {
   if (misiones.length && !cerrado() && !visibles.some(m => !estado.completadas.includes(m.id)))
     lista.unshift(el('li', { className: 'ficha', textContent: 'Todo al día, inspectora. Vuelva mañana: el ladrón no descansa.' }));
   $('#misiones').replaceChildren(...lista);
-  const delDia = visibles.filter(m => m.chivatazo && !estado.completadas.includes(m.id))
+  const delDia = visibles.filter(m => m.chivatazo)
     .map(m => ({ id: `t-${m.id}`, titulo: `Sobre «${m.titulo}»`, coste: 5, contenido: m.chivatazo }));
-  const alDia = delDia.every(d => estado.compradas.includes(d.id));
+  const alDia = delDia.every(d => estado.compradas.includes(d.id) || estado.completadas.includes(d.id.slice(2)));
   const chivatazos = [...delDia, ...pistas.filter(p => p.caso <= Math.min(activo, 3)
     && (!p.extra || alDia || estado.compradas.includes(p.id)))].map(fichaPista);
   if (!chivatazos.length) chivatazos.push(el('li', { className: 'ficha', textContent: 'Ahora mismo no tengo nada para ti, inspectora. Vuelve luego.' }));
