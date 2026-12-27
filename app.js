@@ -159,6 +159,7 @@ function fichaPista(p) {
     li.append(el('p', { textContent: p.contenido }));
     return li;
   }
+  if (p.resuelta) li.prepend(el('span', { className: 'marca', textContent: 'Misión ya resuelta' }));
   const boton = el('button', { textContent: `Canjear por ${p.coste} Créditos` });
   const error = el('p', { className: 'error' });
   boton.onclick = () => {
@@ -183,7 +184,7 @@ function pintar() {
     lista.unshift(el('li', { className: 'ficha', textContent: 'Todo al día, inspectora. Vuelva mañana: el ladrón no descansa.' }));
   $('#misiones').replaceChildren(...lista);
   const delDia = visibles.filter(m => m.chivatazo)
-    .map(m => ({ id: `t-${m.id}`, titulo: `Sobre «${m.titulo}»`, coste: 5, contenido: m.chivatazo }));
+    .map(m => ({ id: `t-${m.id}`, titulo: `Sobre «${m.titulo}»`, coste: 5, contenido: m.chivatazo, resuelta: estado.completadas.includes(m.id) }));
   const alDia = delDia.every(d => estado.compradas.includes(d.id) || estado.completadas.includes(d.id.slice(2)));
   const chivatazos = [...delDia, ...pistas.filter(p => p.caso <= Math.min(activo, 3)
     && (!p.extra || alDia || estado.compradas.includes(p.id)))].map(fichaPista);

@@ -67,3 +67,4 @@ main>h1,#aviso,main>.lista{background:var(--tinta);margin-block:0;padding-block:
 .hack button:not(:disabled){border-color:#36f1e0;background:#0f2a2a}
 .hack button:disabled{opacity:.4}
 .hack .reset{color:#fcee0a;border-color:#fcee0a}
+#mercado .marca{display:block;width:max-content;margin:-10px -8px 10px auto;font-size:12px;color:#ffd1ea;border:1px solid var(--rosa);border-radius:999px;padding:1px 10px}
