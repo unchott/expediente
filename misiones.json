@@ -209,7 +209,8 @@
             "Un ladrón con mucha hambre",
             "Un hámster cómplice",
             "Alguien que usted conoce muy bien"
-        ]
+        ],
+        "codigo": "Una ladrona con mucha hambre"
     },
     {
         "id": "m19",
@@ -235,16 +236,16 @@
         "id": "m21",
         "caso": 3,
         "fecha": "2027-01-01",
-        "titulo": "Perfil del sospechoso",
-        "descripcion": "Repase las notas. ¿Qué rasgo NO encaja con el ladrón?",
+        "titulo": "¿Es todo real?",
+        "descripcion": "¿A que se refiere con las notas de su movil?",
         "recompensa": 15,
         "opciones": [
             "Tiene mala memoria",
-            "Le encanta el verde",
-            "Teme las sartenes"
+            "Esta traumado por el golpe de la sarten",
+            "¿Tiene alucianciones?"
         ],
-        "codigo": "Le encanta el verde",
-        "chivatazo": "Tiene una manía con cierto color. A ver cuál de las tres no cuadra."
+        "codigo": "¿Tiene alucianciones?",
+        "chivatazo": "No cualquiera ve esas cosas hija mia."
     },
     {
         "id": "m22",
@@ -259,52 +260,42 @@
             "De Akrii"
         ],
         "codigo": "De un camaleón",
-        "chivatazo": "Hay un bicho que hace «me ves, no me ves» en las paredes."
+        "chivatazo": "En las notas se habla de otro bichejo que no es un hamster."
     },
     {
         "id": "m23",
         "caso": 3,
         "fecha": "2027-01-02",
-        "titulo": "Informe forense",
-        "descripcion": "Investigue en internet: ¿hasta dónde puede llegar la lengua de un camaleón?",
+        "titulo": "Informe psiquiatrico",
+        "descripcion": "¿Que es lo mas irreal del caso?",
         "recompensa": 15,
         "opciones": [
-            "Apenas fuera de la boca",
-            "Más lejos que el largo de su cuerpo",
-            "Exactamente un metro"
+            "Que este chalado robe sin que le pillen",
+            "Que duerma de dia",
+            "Que hable con un hamster"
         ],
-        "codigo": "Más lejos que el largo de su cuerpo",
-        "chivatazo": "Con esa lengua caza moscas sin levantarse del sofá. Qué envidia."
+        "codigo": "Que hable con un hamster",
+        "chivatazo": "He visto muchas cosas, pero nunca un roedor que habla..."
     },
     {
         "id": "m24",
         "caso": 3,
         "fecha": "2027-01-03",
-        "titulo": "La coartada",
-        "descripcion": "Entonces, ¿para qué quería el ladrón el imán y los cereales?",
+        "titulo": "La corona",
+        "descripcion": "En un mensaje habla de que a alguien le guste la corona ¿Quien podria ser?",
         "recompensa": 15,
         "opciones": [
-            "Para desayunar",
-            "Para robarla, pero se le adelantaron",
-            "Para arreglar la nevera"
+            "Su complice peluda",
+            "Para su cartera, parecia estar pelado de pasta",
+            "Igual esta enamorado"
         ],
-        "codigo": "Para robarla, pero se le adelantaron",
-        "chivatazo": "Lee la nota del berrinche: alguien le ha madrugado."
+        "codigo": "Igual esta enamorado",
+        "chivatazo": "Yo lo haria por la pasta, pero no creo que vaya por ahi..."
     },
     {
         "id": "m25",
-        "caso": 3,
-        "fecha": "2027-01-03",
-        "titulo": "Armas a evitar",
-        "descripcion": "¿Qué ha añadido el ladrón a su lista de armas que debe evitar?",
-        "recompensa": 15,
-        "codigo": "sarten",
-        "chivatazo": "Sirve para hacer tortitas y, por lo visto, para dar lecciones."
-    },
-    {
-        "id": "m26",
         "caso": 4,
-        "fecha": "2027-01-04",
+        "fecha": "2027-01-03",
         "titulo": "Está usted implicada",
         "descripcion": "Saben que está metida en el caso. Para borrar su rastro: ¿cuál es la última web en la que ha entrado?",
         "recompensa": 15,
@@ -312,7 +303,7 @@
         "reaccion": "¿«{r}»? El ladrón ya lo sabía. Cambie de rutina, inspectora."
     },
     {
-        "id": "m27",
+        "id": "m26",
         "caso": 4,
         "fecha": "2027-01-04",
         "titulo": "La están vigilando",
@@ -320,5 +311,13 @@
         "recompensa": 15,
         "libre": true,
         "reaccion": "Justo lo que me temía: vigilan «{r}». No se fíe de nadie, inspectora."
+    },
+    {
+        "id": "m27",
+        "caso": 4,
+        "fecha": "2027-01-04",
+        "titulo": "¿Y si?",
+        "descripcion": "Sospecho que esto haya sido un plan para dar con usted, tenga cuidado y siempre arma en mano",
+        "recompensa": 15
     }
 ]

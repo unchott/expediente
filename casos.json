@@ -8,13 +8,13 @@
     {
         "caso": 3,
         "titulo": "Caso 2: la corona de la reina",
-        "texto": "Lo que temíamos, inspectora: la corona. Hay una delegación de hámsters en mi despacho y están furiosos, porque la de su reina ha desaparecido. La escena olía a cheetos y había una hoja de árbol babeada y mordida. En la cartera del ladrón hay notas suyas sobre roedores, cereales y un imán muy fuerte que quería conseguir. Parece culpable, pero léalas todas antes de acusarle.",
-        "aviso": "Inspectora, unos hámsters exigen verla. Mire el informe."
+        "texto": "Lo que temíamos, inspectora: la corona. La escena olía a cheetos y había una hoja de árbol babeada y mordida. En la cartera del ladrón hay notas suyas sobre roedores, cereales y un imán muy fuerte que quería conseguir. Tenemos que descubrir de quien se trata.",
+        "aviso": "Inspectora, mire el informe."
     },
     {
         "caso": 4,
         "titulo": "Último aviso",
-        "texto": "Inspectora, tenga cuidado. El ladrón ha descubierto que va usted tras él. Sabe dónde estudia y a qué hora enciende la lámpara. Está muy cerca.",
+        "texto": "Inspectora, tenga cuidado. El ladrón ha descubierto que va usted tras él. Sabe dónde estudia y los tiktoks que repostea. Está muy cerca.",
         "aviso": "Inspectora, lea el informe. Ahora."
     }
 ]
